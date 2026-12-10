@@ -4,6 +4,9 @@ Read this first every session. Update the "Status" and "Next" sections before st
 RULE (Yishane, 2026-10-30): EVERY commit updates context.md (what changed, why, what's next) -
 including small fixes. Put the note in the same commit, not a later one.
 
+## 2026-12-10
+- Removed the cloud instance IP addresses from this file (the repo is public).
+
 ## >>> HANDOFF 2026-11-02 NIGHT - READ THIS FIRST (everything current is here) <<<
 Yishane is switching to another agent session. This section is the whole current state; the
 sections below are older, chronological detail.
@@ -25,7 +28,7 @@ sections below are older, chronological detail.
 - Suggested run: `--reach 8 --lift 10` (z 19 vs the demos' 30 = ~10 mm low).
 
 ### STATUS 2026-11-03 ~noon (GR00T day)
-- Lambda instance RUNNING at 192.222.53.163 (still billing). apt hung on archive.ubuntu.com;
+- Lambda instance RUNNING at [IP removed] (still billing). apt hung on archive.ubuntu.com;
   fixed by switching sources.list to mirrors.edge.kernel.org + apt timeout (not in setup_cloud.sh).
 - Setup done, 100-step test on ~/pick_ball OK, then the 6000-step run FINISHED - but Yishane
   TERMINATED the instance before downloading, so checkpoint-6000 is GONE. Redo in the afternoon.
@@ -35,7 +38,7 @@ sections below are older, chronological detail.
   terminate only after `dir outputs\gr00t\checkpoint-6000` shows .safetensors files.
 
 ### STATUS evening (laptop clock Nov 2, ~7 pm)
-- Second run DONE on a new A100 instance at **150.136.45.132** (still running/billing, kept up
+- Second run DONE on a new A100 instance at **[IP removed]** (still running/billing, kept up
   for the arm test). checkpoint-6000 DOWNLOADED to outputs\gr00t\checkpoint-6000.
 - Open-loop plot (outputs\gr00t\open_loop_eval\traj_0.jpeg, a training demo): base ~perfect;
   shoulder/elbow/wrist follow except steps ~80-130 (reach + grip), off up to ~10 deg; gripper
@@ -689,7 +692,7 @@ Newest notes are here; older dated sections below give the history.
   (terminate = everything deleted; optional persistent filesystem ~$0.20/GB/mo, region-locked).
   Base image Lambda Stack 22.04, region Virginia (us-east-1) this time (Arizona us-west-2 preferred
   later for lower latency). SSH user `ubuntu`, key ~/.ssh/id_ed25519 (added to Lambda).
-- Instance IP this session: 132.226.96.174 (will change on every new launch).
+- Instance IP this session: [IP removed] (will change on every new launch).
 - Done on it: scp software/gr00t up, sed CRLF fix, setup_cloud.sh (first try failed: invalid
   HF_TOKEN; fixed with a new Read token) -> "setup done".
 - NOW: in tmux, `MAX_STEPS=200 SAVE_STEPS=100 BATCH=16 bash ~/gr00t/finetune.sh
